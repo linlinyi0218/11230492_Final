@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>01站收費停車場</title>
+  <link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <strong>
+        <b>P</b>
+        01站收費停車場
+      </strong>
+      <button class="round" id="musicKey" aria-label="隨機試聽 Spotify" title="隨機試聽">♫</button>
+      <button class="round" id="sound" aria-label="雨聲" aria-pressed="false">
+        <svg
+          width="25"
+          height="24"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+        >
+          <path d="M3 9H7L13 4V20L7 15H3Z" />
+          <path id="wave" d="M16 9l6 6m0-6-6 6" />
+        </svg>
+      </button>
+      <button id="list">☰　作品目錄</button>
+    </header>
+    <button
+      id="portrait"
+      aria-label="隨機試聽 Cookey 歌單"
+      aria-controls="record"
+    >
+      <img src="images/me.png" alt="撐黑傘的我" />
+    </button>
+    <aside id="record" hidden>
+      <div id="disc"></div>
+      <a id="songLink" target="_blank" rel="noopener" aria-live="polite"></a>
+      <div id="artist"></div>
+      <div id="status" role="status"></div>
+      <div class="controls">
+        <button id="pauseSong">暫停</button>
+        <button id="shuffleSong">換一首</button>
+        <a href="https://open.spotify.com/playlist/4srxxG9S4B4ZAa2uuaVUtZ" target="_blank" rel="noopener">Cookey ↗</a>
+      </div>
+      <button id="stopMusic" aria-label="關閉音樂">×</button>
+    </aside>
+    <button id="car" aria-label="開啟作品集">
+      <span class="skin" id="reflection"></span>
+      <span class="skin"></span>
+      <span class="hole"></span>
+      <span class="skin" id="door"></span>
+    </button>
+    <canvas></canvas>
+    <nav>
+      <button class="round" aria-label="上一輛" id="prev">←</button>
+      <div aria-live="polite">
+        <small id="counter"></small>
+        <h2 id="nameplate"></h2>
+      </div>
+      <button class="round" aria-label="下一輛" id="next">→</button>
+    </nav>
+  </main>
+  <dialog id="panel">
+    <footer>
+      <h2 id="titleText"></h2>
+      <button class="round" onclick="panel.close()" aria-label="關閉">×</button>
+    </footer>
+    <article id="content"></article>
+  </dialog>
+  <dialog id="viewer" aria-label="大圖瀏覽">
+    <div id="stage"><img id="full" draggable="false" alt=""></div>
+    <div class="bar">
+      <button onclick="turn(page-1)" aria-label="上一張">←</button>
+      <span id="count"></span>
+      <button onclick="turn(page+1)" aria-label="下一張">→</button>
+      <button onclick="magnify(zoom/1.5)" aria-label="縮小">−</button>
+      <button id="ratio" onclick="magnify(1)" aria-label="重設大小"></button>
+      <button onclick="magnify(zoom*1.5)" aria-label="放大">＋</button>
+      <button onclick="viewer.close()" aria-label="關閉大圖">×</button>
+    </div>
+  </dialog>
+  <script src="script.js"></script>
+</html>
